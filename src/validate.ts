@@ -52,6 +52,12 @@ function valid(spec: string, value: unknown, props: Props): boolean {
       return (
         isObject(value) && Object.entries(value).every(([name, n]) => isRecipe(name) && isCount(n, limits.services))
       );
+    case 'language_counts':
+      // Services per build language: a template name, "other" for any other language, "none" without a build.
+      return (
+        isObject(value) &&
+        Object.entries(value).every(([name, n]) => enums.language.includes(name) && isCount(n, limits.services))
+      );
     case 'flags':
       return (
         isObject(value) && Object.entries(value).every(([name, on]) => flagNames.has(name) && typeof on === 'boolean')

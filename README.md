@@ -29,6 +29,7 @@ Because the CLI only knows this URL and Pilum's own format, the key, the fields 
         "command": "deploy", "ci": true, "ci_provider": "github_actions",
         "success": false, "exit_class": "deploy", "duration_ms": 184230,
         "services": 7, "recipes": { "gcp-cloud-run": 5, "npm": 2 },
+        "languages": { "go": 5, "node": 2 },
         "waves": 3, "flags": { "dry_run": false, "only_changed": true }
       }
     }
@@ -36,7 +37,7 @@ Because the CLI only knows this URL and Pilum's own format, the key, the fields 
 }
 ```
 
-`install_id` is a random UUID created when you opt in and deleted when you opt out. Recipe and step names are Pilum's built-in ones; a recipe loaded with `--recipe-path` is reported as `custom`. Service names, project IDs, paths, tags, repo names, environment variables and error messages are never sent, and the allowlist here would drop them if they were.
+`install_id` is a random UUID created when you opt in and deleted when you opt out. Recipe and step names are Pilum's built-in ones; a recipe loaded with `--recipe-path` is reported as `custom`. Languages are counted per service from `build.language`, as one of Pilum's build templates, `other` for any other language, or `none` for a service with no build. Service names, project IDs, paths, tags, repo names, environment variables and error messages are never sent, and the allowlist here would drop them if they were.
 
 ## API
 

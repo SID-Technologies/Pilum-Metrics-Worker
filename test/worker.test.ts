@@ -142,6 +142,8 @@ describe('the allowlist drops bad events and keeps the rest', () => {
     ['unknown enum value', run({ command: 'check' })],
     ['a service name where a recipe goes', stepFailed({ recipe: 'billing-api', step: 'custom' })],
     ['a step from another recipe', stepFailed({ step: 'push to tap' })],
+    ['a language outside the list', run({ languages: { 'my-internal-lang': 1 } })],
+    ['a language count that is not a number', run({ languages: { go: 'five' } })],
     ['a custom step name', stepFailed({ step: 'migrate prod db' })],
     ['a recipe count keyed by service name', run({ recipes: { 'billing-api': 1 } })],
     ['an unknown flag', run({ flags: { tag: true } })],
@@ -181,6 +183,12 @@ describe('the allowlist drops bad events and keeps the rest', () => {
     expect(
       validateEvent(run({ ...v12, recipes: { 'aws-ecs': 2, 'aws-ecr-image': 1, 'aws-lambda-image': 1 } })).ok,
     ).toBe(true);
+  });
+
+  it('accepts build languages, and runs from CLIs that send none', () => {
+    expect(validateEvent(run({ languages: { go: 5, node: 2 } })).ok).toBe(true);
+    expect(validateEvent(run({ languages: { other: 1, none: 3 } })).ok).toBe(true);
+    expect(validateEvent(run()).ok).toBe(true);
   });
 
   it('accepts dev builds and pre-release versions', () => {

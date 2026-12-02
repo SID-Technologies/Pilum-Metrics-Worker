@@ -171,6 +171,18 @@ describe('the allowlist drops bad events and keeps the rest', () => {
     expect(validateEvent(run({ recipes: { custom: 2, homebrew: 1 } })).ok).toBe(true);
   });
 
+  it('accepts the AWS recipes, and aws-lambda steps from both before and after v0.12', () => {
+    const v12 = { version: 'v0.12.0' };
+    expect(validateEvent(stepFailed({ ...v12, recipe: 'aws-ecs', step: 'wait for ecs deployment' })).ok).toBe(true);
+    expect(validateEvent(stepFailed({ ...v12, recipe: 'aws-lambda', step: 'deploy to lambda' })).ok).toBe(true);
+    expect(validateEvent(stepFailed({ ...v12, recipe: 'aws-lambda-sam', step: 'deploy' })).ok).toBe(true);
+    // v0.11 named the SAM recipe aws-lambda.
+    expect(validateEvent(stepFailed({ recipe: 'aws-lambda', step: 'deploy' })).ok).toBe(true);
+    expect(
+      validateEvent(run({ ...v12, recipes: { 'aws-ecs': 2, 'aws-ecr-image': 1, 'aws-lambda-image': 1 } })).ok,
+    ).toBe(true);
+  });
+
   it('accepts dev builds and pre-release versions', () => {
     expect(validateEvent(run({ version: 'dev' })).ok).toBe(true);
     expect(validateEvent(run({ version: 'v0.11.0-rc.1' })).ok).toBe(true);

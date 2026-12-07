@@ -188,6 +188,7 @@ describe('the allowlist drops bad events and keeps the rest', () => {
   it('accepts build languages, and runs from CLIs that send none', () => {
     expect(validateEvent(run({ languages: { go: 5, node: 2 } })).ok).toBe(true);
     expect(validateEvent(run({ languages: { other: 1, none: 3 } })).ok).toBe(true);
+    expect(validateEvent(run({ languages: { dockerfile: 2, node: 1 } })).ok).toBe(true);
     expect(validateEvent(run()).ok).toBe(true);
   });
 

@@ -37,7 +37,7 @@ Because the CLI only knows this URL and Pilum's own format, the key, the fields 
 }
 ```
 
-`install_id` is a random UUID created when you opt in and deleted when you opt out. Recipe and step names are Pilum's built-in ones; a recipe loaded with `--recipe-path` is reported as `custom`. Languages are counted per service from `build.language`, as one of Pilum's build templates, `other` for any other language, or `none` when `build.language` is not set (image-only deploys and Dockerfile-only builds). Service names, project IDs, paths, tags, repo names, environment variables and error messages are never sent, and the allowlist here would drop them if they were.
+`install_id` is a random UUID created when you opt in and deleted when you opt out. Recipe and step names are Pilum's built-in ones; a recipe loaded with `--recipe-path` is reported as `custom`. Languages are counted per service as one of Pilum's build templates, taken from `build.language` or, when that is not set, from a manifest in the service's directory (`go.mod`, `package.json` and so on); `other` for any other language; `dockerfile` for a Dockerfile build with neither; or `none` when there is nothing to build (image-only deploys). Older CLIs send `none` for every service without `build.language`. Service names, project IDs, paths, tags, repo names, environment variables and error messages are never sent, and the allowlist here would drop them if they were.
 
 ## API
 

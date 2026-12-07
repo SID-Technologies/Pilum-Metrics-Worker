@@ -53,7 +53,8 @@ function valid(spec: string, value: unknown, props: Props): boolean {
         isObject(value) && Object.entries(value).every(([name, n]) => isRecipe(name) && isCount(n, limits.services))
       );
     case 'language_counts':
-      // Services per build language: a template name, "other" for any other language, "none" without build.language.
+      // Services per build language: a template name (declared, or detected from a manifest such as go.mod),
+      // "dockerfile" for a Dockerfile build with neither, "other" for any other language, "none" with no build.
       return (
         isObject(value) &&
         Object.entries(value).every(([name, n]) => enums.language.includes(name) && isCount(n, limits.services))
